@@ -17,7 +17,8 @@ $sql = "SELECT
             s.total_amount,
             r.ios_clicks,
             r.android_clicks,
-            r.web_clicks
+            r.web_clicks,
+            r.traffic_source
         FROM restaurant_order_summaries s 
         JOIN restaurants r ON r.id = s.restaurant_id 
         ORDER BY s.total_orders DESC";

@@ -83,6 +83,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $user_name  = mysqli_real_escape_string($conn, $_POST['user_name'] ?? '');
   $user_email = mysqli_real_escape_string($conn, $_POST['user_email'] ?? '');
   $user_phone = mysqli_real_escape_string($conn, $_POST['user_phone'] ?? '');
+  $paymentmethod_charges = $_POST['paymentmethod_charges'];
 
 
 
@@ -90,8 +91,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $datetime = date('Y-m-d H:i:s', time());
 
   if ($tbl_id) {
-    $sql_order = "INSERT INTO `orders_zee`(`table_id`,`reservation_id`, `status`, `payment_type`, `order_total_price`, `payment_status`, `branch_id`, `total_netto_tax`,`total_metto_tax`, `order_type`, `platform` , `total_discount`) 
-                  VALUES ('$tbl_id', '$reservation_id', '$order_status', '$payment_type', '$total_amount', '$paymentstatus', '$branch_id', '$total_netto_tax', '$total_metto_tax', '$order_type', '$platform', '$total_discount')";
+    $sql_order = "INSERT INTO `orders_zee`(`table_id`,`reservation_id`, `status`, `payment_type`, `order_total_price`, `payment_status`, `branch_id`, `total_netto_tax`,`total_metto_tax`, `order_type`, `platform` , `total_discount`, `paymentmethod_charges`) 
+                  VALUES ('$tbl_id', '$reservation_id', '$order_status', '$payment_type', '$total_amount', '$paymentstatus', '$branch_id', '$total_netto_tax', '$total_metto_tax', '$order_type', '$platform', '$total_discount', '$paymentmethod_charges')";
     $result_order = mysqli_query($conn, $sql_order);
 
     if ($result_order) {
@@ -478,9 +479,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         // Insert order details
         $sql_order = "INSERT INTO `orders_zee`(`user_id`, `status`, `payment_type`, `order_total_price`, `payment_status`, `Shipping_address`, `Shipping_address_2`, 
-                            `Shipping_city`, `Shipping_postal_code`, `Shipping_Cost`, `branch_id`, `addtional_notes`, `total_netto_tax`, `total_metto_tax`,`order_type`, `total_discount`,`payment_method`, `transaction_id`, `platform`, `ordersheduletype`, `sheduletime`, `created_at`) 
+                            `Shipping_city`, `Shipping_postal_code`, `Shipping_Cost`, `branch_id`, `addtional_notes`, `total_netto_tax`, `total_metto_tax`,`order_type`, `total_discount`,`payment_method`, `transaction_id`, `platform`, `ordersheduletype`, `sheduletime`, `created_at`, `paymentmethod_charges`) 
                           VALUES ($last_user_id, '$order_status', '$payment_type', '$total_amount', '$paymentstatus', '$street', '$House_number', 
-                            '$name', '$Shipping_postal_code', '$shipping_cost', '$branch_id', '$additional_notes', '$total_netto_tax','$total_metto_tax','$order_type','$total_discount', '$payment_method', '$transaction_id', '$platform','$ordersheduletype', '$sheduletime', '$datetime')";
+                            '$name', '$Shipping_postal_code', '$shipping_cost', '$branch_id', '$additional_notes', '$total_netto_tax','$total_metto_tax','$order_type','$total_discount', '$payment_method', '$transaction_id', '$platform','$ordersheduletype', '$sheduletime', '$datetime', '$paymentmethod_charges')";
 
 
 
@@ -1175,10 +1176,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $sql = "INSERT INTO `orders_zee`(`user_id`, `status`, `payment_type`, `order_total_price`, 
                     `payment_status`, `Shipping_address`, `Shipping_address_2`, 
-                    `Shipping_city`, `Shipping_postal_code`, `Shipping_Cost`,`branch_id`, `addtional_notes`, `total_netto_tax`, `total_metto_tax`, `order_type`, `total_discount`, `payment_method`, `transaction_id`, `platform`, `ordersheduletype`, `sheduletime`, `created_at`,`user_name`, `user_email`, `user_phone`) 
+                    `Shipping_city`, `Shipping_postal_code`, `Shipping_Cost`,`branch_id`, `addtional_notes`, `total_netto_tax`, `total_metto_tax`, `order_type`, `total_discount`, `payment_method`, `transaction_id`, `platform`, `ordersheduletype`, `sheduletime`, `created_at`,`user_name`, `user_email`, `user_phone`, `paymentmethod_charges`) 
             VALUES ($user_id, '$order_status', '$payment_type', '$total_amount', 
                     '$paymentstatus', '$street', '$House_number', 
-                    '$name', '$Shipping_postal_code', '$shipping_cost', '$branch_id', '$additional_notes', '$total_netto_tax', '$total_metto_tax', '$order_type', '$total_discount', '$payment_method', '$transaction_id', '$platform','$ordersheduletype', '$sheduletime', '$datetime', '$user_name', '$user_email', '$user_phone')";
+                    '$name', '$Shipping_postal_code', '$shipping_cost', '$branch_id', '$additional_notes', '$total_netto_tax', '$total_metto_tax', '$order_type', '$total_discount', '$payment_method', '$transaction_id', '$platform','$ordersheduletype', '$sheduletime', '$datetime', '$user_name', '$user_email', '$user_phone','$paymentmethod_charges')";
 
     $result = mysqli_query($conn, $sql);
 
