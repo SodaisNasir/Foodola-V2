@@ -61,6 +61,7 @@ if ($_POST['token'] == 'as23rlkjadsnlkcj23qkjnfsDKJcnzdfb3353ads54vd3favaeveavgb
     $user_name  = isset($_POST['user_name']) ? mysqli_real_escape_string($conn, $_POST['user_name']) : '';
     $user_email = isset($_POST['user_email']) ? mysqli_real_escape_string($conn, $_POST['user_email']) : '';
     $user_phone = isset($_POST['user_phone']) ? mysqli_real_escape_string($conn, $_POST['user_phone']) : '';
+      $paymentmethod_charges = $_POST['paymentmethod_charges'];
     date_default_timezone_set('Europe/Berlin');
 
 
@@ -133,10 +134,10 @@ if ($_POST['token'] == 'as23rlkjadsnlkcj23qkjnfsDKJcnzdfb3353ads54vd3favaeveavgb
             $sql_ins = "INSERT INTO `orders_zee`(`user_id`, `status`, `payment_type`,
                 `order_total_price`, `payment_status`, `Shipping_address`, `Shipping_address_2`,
                 `Shipping_city`, `Shipping_area`, `Shipping_postal_code`, `Shipping_Cost`,
-                `Shipping_state`, `addtional_notes` , `created_at`  , `payment_method` , `transaction_id` , `order_type`, `total_netto_tax`, `total_metto_tax`, `branch_id`, `platform`, `ordersheduletype`, `sheduletime`, `total_discount`, `user_name`, `user_email`, `user_phone`) VALUES 
+                `Shipping_state`, `addtional_notes` , `created_at`  , `payment_method` , `transaction_id` , `order_type`, `total_netto_tax`, `total_metto_tax`, `branch_id`, `platform`, `ordersheduletype`, `sheduletime`, `total_discount`, `user_name`, `user_email`, `user_phone`, `paymentmethod_charges`) VALUES 
                 ('$user_id','neworder','$payment_type','$order_total_price','$payment_status','$Shipping_address',
                   '$Shipping_address_2','$Shipping_city','$Shipping_area','$Shipping_postal_code','$Shipping_cost',
-                  '$Shipping_state','$addtional_notes' , '$datetime' , '$payment_method' , '$transaction_id' , '$order_type', '$total_netto_tax', '$total_metto_tax', '$branch_id', '$platform', '$ordersheduletype', '$sheduletime', '$total_discount','$user_name', '$user_email', '$user_phone')";
+                  '$Shipping_state','$addtional_notes' , '$datetime' , '$payment_method' , '$transaction_id' , '$order_type', '$total_netto_tax', '$total_metto_tax', '$branch_id', '$platform', '$ordersheduletype', '$sheduletime', '$total_discount','$user_name', '$user_email', '$user_phone', '$paymentmethod_charges')";
             $exec_sql_ins = mysqli_query($conn, $sql_ins);
 
             $last_id = $conn->insert_id;
@@ -793,10 +794,10 @@ if ($_POST['token'] == 'as23rlkjadsnlkcj23qkjnfsDKJcnzdfb3353ads54vd3favaeveavgb
         $sql_ins = "INSERT INTO `orders_zee`(`user_id`, `status`, `payment_type`,
                 `order_total_price`, `payment_status`, `Shipping_address`, `Shipping_address_2`,
                 `Shipping_city`, `Shipping_area`, `Shipping_postal_code`, `Shipping_Cost`,
-                `Shipping_state`, `addtional_notes` , `created_at`  , `payment_method` , `transaction_id` , `order_type`, `total_netto_tax`, `total_metto_tax`, `branch_id`, `platform`, `ordersheduletype`, `sheduletime`, `total_discount`,`user_name`, `user_email`, `user_phone`) VALUES 
+                `Shipping_state`, `addtional_notes` , `created_at`  , `payment_method` , `transaction_id` , `order_type`, `total_netto_tax`, `total_metto_tax`, `branch_id`, `platform`, `ordersheduletype`, `sheduletime`, `total_discount`,`user_name`, `user_email`, `user_phone`,`paymentmethod_charges`) VALUES 
                 ('$user_id','neworder','$payment_type','$order_total_price','$payment_status','$Shipping_address',
                   '$Shipping_address_2','$Shipping_city','$Shipping_area','$Shipping_postal_code','$Shipping_cost',
-                  '$Shipping_state','$addtional_notes' , '$datetime' , '$payment_method' , '$transaction_id' , '$order_type', '$total_netto_tax', '$total_metto_tax', '$branch_id', '$platform', '$ordersheduletype', '$sheduletime', '$total_discount', '$user_name', '$user_email', '$user_phone')";
+                  '$Shipping_state','$addtional_notes' , '$datetime' , '$payment_method' , '$transaction_id' , '$order_type', '$total_netto_tax', '$total_metto_tax', '$branch_id', '$platform', '$ordersheduletype', '$sheduletime', '$total_discount', '$user_name', '$user_email', '$user_phone', '$paymentmethod_charges')";
         $exec_sql_ins = mysqli_query($conn, $sql_ins);
 
         $last_id = $conn->insert_id;

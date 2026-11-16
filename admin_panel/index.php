@@ -1031,7 +1031,6 @@ var dailyOrdersChart = new Chart(dailyOrdersCtx, {
 </script>
 
 
-
 <script>
 
 function loadActiveUsers() {
@@ -1066,9 +1065,9 @@ function loadActiveUsers() {
     });
 }
 
-// Polling setup
+// Polling setup (Set to 5 minutes / 300,000 ms to completely avoid GA4 quota limits)
 loadActiveUsers();
-setInterval(loadActiveUsers, 5000);
+setInterval(loadActiveUsers, 300000);
 
 </script>
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>

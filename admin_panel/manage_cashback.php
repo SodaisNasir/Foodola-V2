@@ -176,59 +176,48 @@
                                     <h4 class="card-title">Manage Cashback</h4>
                                 </div>
 
-                                <div class="card-content">
-                                   <div class="card-body card-dashboard">
-                                         <!-- Cashback Form -->
-                                       <div class="col-lg-6">
-                                            <form method="POST" action="phpfiles/insertions.php">
-                                                <?php
-                                                include("connection.php");
-                                                $sql = "SELECT * FROM cash_back";
-                                                $execute = mysqli_query($conn, $sql);
-                                                $row = mysqli_fetch_assoc($execute);
-                                                $isChecked = isset($row['status']) && $row['status'] == 1 ? "checked" : "";
-                                                ?>
-                                                
-                                                <div class="mb-2 percentage-wrapper">
-                                                    <label for="cashback_percenatge" class="form-label">Cashback Amount</label>
-                                                    <input type="number" id="cashback_percenatge" name="cashback_percenatge" value="<?php echo $row['cashback_percenatge']; ?>" class="form-control">
-                                                </div>
-                                        
-                                                <div class="form-check form-switch mb-2">
-                                                    <input class="form-check-input" type="checkbox" id="status" name="status" <?php echo $isChecked; ?>>
-                                                    <label class="form-check-label" for="status">Enable Cashback</label>
-                                                </div>
-                                        
-                                                <button type="submit" name="btn_setcashback" class="btn btn-primary">Set Cashback</button>
-                                            </form>
-                                        </div>
-                                        
-                                        
-                                        
-                                        
-                                                    <!-- cap amount Form -->
-                                       <div class="col-lg-6">
-                                            <form method="POST" action="phpfiles/insertions.php">
-                                                <?php
-                                                include("connection.php");
-                                                $sql = "SELECT * FROM cash_back";
-                                                $execute = mysqli_query($conn, $sql);
-                                                $row = mysqli_fetch_assoc($execute);
-                                                ?>
-                                                
-                                                <div class="mb-2">
-                                                    <label for="cap_amount" class="form-label">Per User Cap Amount</label>
-                                                    <input type="number" id="cashback_percenatge" step="any" name="cap_amount" value="<?php echo $row['cap_amount']; ?>" class="form-control">
-                                                </div>
-                                        
-                                        
-                                                <button type="submit" name="btn_setcashback" class="btn btn-primary">Set cap amount</button>
-                                            </form>
-                                        </div>
+                               <div class="card-content">
+    <div class="card-body card-dashboard">
+        <div class="col-lg-6">
+            <?php
+            include("connection.php");
+            $sql = "SELECT * FROM cash_back";
+            $execute = mysqli_query($conn, $sql);
+            $row = mysqli_fetch_assoc($execute);
+            
+      
+            $cashback_val = isset($row['cashback_percenatge']) ? $row['cashback_percenatge'] : '';
+            $cap_val = isset($row['cap_amount']) ? $row['cap_amount'] : '';
+            $isChecked = isset($row['status']) && $row['status'] == 1 ? "checked" : "";
+            ?>
+
+            <!-- Single unified form for managing cashback and cap amount -->
+            <form method="POST" action="phpfiles/insertions.php">
+                
+                <!-- Cashback Percentage Field -->
+                <div class="mb-2 percentage-wrapper">
+                    <label for="cashback_percenatge" class="form-label font-weight-bold">Cashback Percentage</label>
+                    <input type="number" step="any" id="cashback_percenatge" name="cashback_percenatge" value="<?php echo $cashback_val; ?>" class="form-control" placeholder="Enter percentage">
+                </div>
+
+                <!-- Enable Cashback Switch -->
+                <div class="form-check form-switch mb-3 mt-2">
+                    <input class="form-check-input" type="checkbox" id="status" name="status" <?php echo $isChecked; ?>>
+                    <label class="form-check-label" for="status">Enable Cashback</label>
+                </div>
+                <!-- Per User Cap Amount Field -->
+                <div class="mb-2">
+                    <label for="cap_amount" class="form-label font-weight-bold">Per User Cap Amount</label>
+                    <input type="number" step="any" id="cap_amount" name="cap_amount" value="<?php echo $cap_val; ?>" class="form-control" placeholder="Enter cap amount">
+                </div>
 
 
-                                </div>
-                            </div>
+                <!-- Single Submit Button -->
+                <button type="submit" name="btn_save_cashback" class="btn btn-primary font-weight-bold">Save Cashback Settings</button>
+            </form>
+        </div>
+    </div>
+</div>
                         </div>
                     </div>
                 </section>

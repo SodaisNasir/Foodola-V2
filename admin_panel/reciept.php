@@ -25,27 +25,27 @@ function getOrderData($conn, $order_id)
   $has_table_id = !empty($check_data['table_id']);
 
   $base_sql_products = "SELECT o.id, o.access_token, o.order_total_price, o.payment_type, o.Shipping_Cost,
-                               o.Shipping_address, o.Shipping_state , o.Shipping_address_2, o.Shipping_city, o.Shipping_area, o.Shipping_postal_code,
-                               od.id AS order_detail_id, o.total_discount, o.order_type, o.payment_method, o.ordersheduletype,
-                               o.sheduletime, od.order_id, od.deal_id, od.deal_item_id, od.product_id, od.qty, od.addons, od.types,
-                               od.dressing, od.additional_notes,od.is_free, 
-                               COALESCE(p.name, od.product_name) AS name, 
-                               COALESCE(p.description, od.product_description) AS description, 
-                               p.img, p.free_addon_limit, od.price, od.cost, od.discount_percent, o.created_at, o.total_netto_tax, o.total_metto_tax, o.user_name, o.user_email, o.user_phone
-                               FROM `orders_zee` o
-                               INNER JOIN `order_details_zee` od ON od.order_id = o.id
-                               LEFT JOIN `products` p ON p.id = od.product_id
-                               WHERE o.id = " . $order_id . " AND od.deal_id = 0";
+                            o.Shipping_address, o.Shipping_state , o.Shipping_address_2, o.Shipping_city, o.Shipping_area, o.Shipping_postal_code, o.paymentmethod_charges,
+                            od.id AS order_detail_id, o.total_discount, o.order_type, o.payment_method, o.ordersheduletype,
+                            o.sheduletime, od.order_id, od.deal_id, od.deal_item_id, od.product_id, od.qty, od.addons, od.types,
+                            od.dressing, od.additional_notes, od.is_free, 
+                            COALESCE(p.name, od.product_name) AS name, 
+                            COALESCE(p.description, od.product_description) AS description, 
+                            p.img, p.free_addon_limit, od.price, od.cost, od.discount_percent, o.created_at, o.total_netto_tax, o.total_metto_tax, o.user_name, o.user_email, o.user_phone
+                            FROM `orders_zee` o
+                            INNER JOIN `order_details_zee` od ON od.order_id = o.id
+                            LEFT JOIN `products` p ON p.id = od.product_id
+                            WHERE o.id = " . $order_id . " AND od.deal_id = 0";
                             
-  $base_sql_deals = "SELECT od.no_of_deal, MAX(o.access_token) AS access_token, MAX(od.qty) AS qty, MAX(od.cost) AS cost, MAX(od.price) AS price, MAX(od.additional_notes) AS additional_notes, MAX(od.is_free) AS is_free, 
-                          COALESCE(de.deal_name, 'Deal') AS deal_name, o.order_total_price, o.payment_type, o.Shipping_Cost, o.Shipping_address, o.Shipping_address_2,
-                          o.Shipping_city, o.Shipping_state , o.Shipping_area, o.Shipping_postal_code, o.total_discount, o.order_type,
-                          o.payment_method, o.ordersheduletype, o.sheduletime, o.total_netto_tax, o.total_metto_tax, o.user_name, o.user_email, o.user_phone
-                          FROM `orders_zee` o
-                          INNER JOIN `order_details_zee` od ON od.order_id = o.id
-                          LEFT JOIN `deals` de ON od.deal_id = de.deal_id
-                          WHERE o.id = " . $order_id . " AND od.deal_id > 0
-                          GROUP BY od.no_of_deal, de.deal_name, o.id";
+  $base_sql_deals = "SELECT od.no_of_deal, MAX(o.access_token) AS access_token, MAX(od.qty) AS qty, MAX(od.cost) AS cost, MAX(od.price) AS price, MAX(od.discount_percent) AS discount_percent, MAX(od.additional_notes) AS additional_notes, MAX(od.is_free) AS is_free, 
+                        COALESCE(de.deal_name, 'Deal') AS deal_name, o.order_total_price, o.payment_type, o.Shipping_Cost, o.Shipping_address, o.Shipping_address_2,
+                        o.Shipping_city, o.Shipping_state , o.Shipping_area, o.Shipping_postal_code, o.total_discount, o.order_type,
+                        o.payment_method, o.ordersheduletype, o.sheduletime, o.total_netto_tax, o.total_metto_tax, o.user_name, o.user_email, o.user_phone, o.paymentmethod_charges
+                        FROM `orders_zee` o
+                        INNER JOIN `order_details_zee` od ON od.order_id = o.id
+                        LEFT JOIN `deals` de ON od.deal_id = de.deal_id
+                        WHERE o.id = " . $order_id . " AND od.deal_id > 0
+                        GROUP BY od.no_of_deal, de.deal_name, o.id";
 
   if ($has_table_id) {
     $sql_products = $base_sql_products;
@@ -72,6 +72,7 @@ function getOrderData($conn, $order_id)
             MAX(od.qty) AS qty,
             MAX(od.cost) AS cost,
             MAX(od.price) AS price,
+            MAX(od.discount_percent) AS discount_percent,
             COALESCE(de.deal_name, 'Deal') AS deal_name,
             CASE WHEN o.user_id > 0 THEN u.phone ELSE o.user_phone END AS phone,
             CASE WHEN o.user_id > 0 THEN u.email ELSE o.user_email END AS email,
@@ -134,7 +135,7 @@ $fiskaly_data = json_decode($order_data_results['fiskaly_data'], true);
 $table_name = getTableName($conn, $check_data['table_id']);
 $reservation_fees = isset($order_data_results['reservation_fees']) ? $order_data_results['reservation_fees'] : 0;
 
-$get_totals_sql = "SELECT `order_total_price`, `total_discount`, `total_netto_tax`, `total_metto_tax`, `Shipping_Cost` , `table_id` , `platform` FROM `orders_zee` WHERE `id` = " . $order_id;
+$get_totals_sql = "SELECT `order_total_price`, `total_discount`, `total_netto_tax`, `total_metto_tax`, `Shipping_Cost`, `table_id`, `platform`, `paymentmethod_charges`, `payment_type` FROM `orders_zee` WHERE `id` = " . $order_id;
 $result_total = mysqli_query($conn, $get_totals_sql);
 $total = mysqli_fetch_assoc($result_total);
 
@@ -340,10 +341,12 @@ if ($has_table_id && !empty($check_data['reservation_id'])) {
               $dressing = json_decode($value['dressing'] ?? '[]');
               $types    = json_decode($value['types'] ?? '[]');
 
-              $basePrice = $value['price'];
+              $basePrice = (float)$value['price'];
               if (!empty($value['is_free'])) {
                   $basePrice = 0;
               }
+              $discount_percent = isset($value['discount_percent']) ? (float)$value['discount_percent'] : 0;
+              
               $totalAmount += $basePrice * $value['qty'];
               $addonforinner = 0;
           ?>
@@ -408,7 +411,14 @@ if ($has_table_id && !empty($check_data['reservation_id'])) {
                 </td>
                 <td class="total-price">
                   <?php
-                  $total_product_price = number_format(($basePrice + $addonforinner) * $value['qty'], 2, '.', '');
+                  $item_line_total = ($basePrice + $addonforinner) * $value['qty'];
+                  
+                  if ($discount_percent > 0) {
+                      $item_discount_amount = ($item_line_total * $discount_percent) / 100;
+                      $item_line_total -= $item_discount_amount;
+                  }
+
+                  $total_product_price = number_format($item_line_total, 2, '.', '');
                   echo formatCurrency($total_product_price, $currency_sign, $currency_position);
                   $finalTotal += $total_product_price;
                   ?>
@@ -521,7 +531,15 @@ if ($has_table_id && !empty($check_data['reservation_id'])) {
                 </td>
                 <td class="total-price font-weight-bold">
                   <?php
-                  $dealTotal = number_format((($value['price'] + $addonforinner) * $value['qty']), 2, '.', '');
+                  $deal_line_total = (($value['price'] + $addonforinner) * $value['qty']);
+                  $deal_discount_percent = isset($value['discount_percent']) ? (float)$value['discount_percent'] : 0;
+                  
+                  if ($deal_discount_percent > 0) {
+                      $deal_discount_amount = ($deal_line_total * $deal_discount_percent) / 100;
+                      $deal_line_total -= $deal_discount_amount;
+                  }
+
+                  $dealTotal = number_format($deal_line_total, 2, '.', '');
                   echo formatCurrency($dealTotal, $currency_sign, $currency_position);
                   $finalTotal += $dealTotal;
                   ?>
@@ -540,14 +558,29 @@ if ($has_table_id && !empty($check_data['reservation_id'])) {
     $tax_19 = isset($data['total_metto_tax']) ? (float) $data['total_metto_tax'] : 0.00;
 
     $subtotal = $finalTotal;
-    $grand_total = $subtotal - $discount + $shipping;
+    
+    // Grand Total calculation
+    $grand_total = $subtotal + $shipping;
 
     if (!empty($reservation_id)) {
         $grand_total -= $reservation_fees; 
     }
 
-    // $shippingTax = $shipping - ($shipping / 1.19);
-    // $updated_tax_19 = $shippingTax + $tax_19;
+    // --- ONLINE PAYMENT & REMAINING AMOUNT LOGIC ---
+    $payment_type = isset($total['payment_type']) ? strtolower(trim($total['payment_type'])) : '';
+    $online_paid_amount = isset($total['paymentmethod_charges']) ? (float) $total['paymentmethod_charges'] : 0.00;
+    if ($online_paid_amount <= 0) {
+        $online_paid_amount = isset($total['order_total_price']) ? (float) $total['order_total_price'] : 0.00;
+    }
+
+    // Calculate remaining balance
+    $remaining_amount = 0;
+    if ($payment_type === 'online' || $payment_type === 'stripe' || $payment_type === 'paypal' || $online_paid_amount > 0) {
+        $remaining_amount = $grand_total - $online_paid_amount;
+        if ($remaining_amount < 0) {
+            $remaining_amount = 0;
+        }
+    }
     ?>
 
     <div class="footer-totals">
@@ -565,10 +598,22 @@ if ($has_table_id && !empty($check_data['reservation_id'])) {
 
         <li><span>MwSt. (7%):</span><span><?php echo formatCurrency($tax_7, $currency_sign, $currency_position); ?></span></li>
         <li><span>MwSt. (19%):</span><span><?php echo formatCurrency($tax_19, $currency_sign, $currency_position); ?></span></li>
+        
+        <?php if ($payment_type === 'online' || $payment_type === 'stripe' || $payment_type === 'paypal' || $online_paid_amount > 0): ?>
+          <li><span>Bezahlt:</span><span><?php echo formatCurrency($online_paid_amount, $currency_sign, $currency_position); ?></span></li>
+          
+          <?php if ($remaining_amount > 0): ?>
+            <li style="color: red; font-weight: bold;">
+              <span>Remaining Amount (Restbetrag):</span>
+              <span><?php echo formatCurrency($remaining_amount, $currency_sign, $currency_position); ?></span>
+            </li>
+          <?php endif; ?>
+        <?php endif; ?>
+
         <li><span>Gesamt:</span><span><?php echo formatCurrency($grand_total, $currency_sign, $currency_position); ?></span></li>
       </ul>
     </div>
-       
+        
     <div class="footer-message">
       <p>Vielen Dank für Ihren Einkauf!</p>
     </div>

@@ -708,26 +708,29 @@ if(isset($_POST['btn_delete_code'])){
 
 
 
-
-if (isset($_POST['btn_setcashback'])) {
-     include('../connection.php');
-    $cashback = floatval($_POST['cashback_percenatge']); 
+if (isset($_POST['btn_save_cashback'])) {
+include('../connection.php');
+    $cashback = isset($_POST['cashback_percenatge']) ? floatval($_POST['cashback_percenatge']) : 0;
     $cashback_status = isset($_POST['status']) ? 1 : 0;
-    $cap_amount = $_POST['cap_amount'];
-    
-    if($cap_amount){
-        
-        $update_sql = "UPDATE cash_back SET cap_amount='$cap_amount'";
-        
-    }else{
-           $update_sql = "UPDATE cash_back SET cashback_percenatge = '$cashback', status = '$cashback_status'";
-    }
-                                    
-    if (mysqli_query($conn, $update_sql)) {
-        echo "<script>alert('cashback Updated successfully'); window.location.href='../manage_cashback.php';</script>";
-        }
-}
+    $cap_amount = isset($_POST['cap_amount']) ? $_POST['cap_amount'] : 0;
 
+
+    $check_row = mysqli_query($conn, "SELECT * FROM cash_back");
+
+    if (mysqli_num_rows($check_row) > 0) {
+
+        $sql = "UPDATE cash_back SET cashback_percenatge = '$cashback', status = '$cashback_status', cap_amount = '$cap_amount'";
+    } else {
+
+        $sql = "INSERT INTO cash_back (cashback_percenatge, status, cap_amount) VALUES ('$cashback', '$cashback_status', '$cap_amount')";
+    }
+
+    if (mysqli_query($conn, $sql)) {
+        echo "<script>alert('Cashback settings updated successfully!'); window.location.href='../manage_cashback.php';</script>";
+    } else {
+        echo "Error: " . mysqli_error($conn);
+    }
+}
 
 
 // if (isset($_POST['ProID'])) {
