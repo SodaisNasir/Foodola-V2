@@ -2,29 +2,29 @@
 
 // APP CONFIGRUATION
 $LANG = 'de';
-$APP_NAME = "Pizza & Pasta";
-$BASE_URL = "http://pizzapasta-karlsruhe.de/";
-$FACEBOOK_URL = "https://facebook.com/pizzapasta";
-$INSTAGRAM_URL  = "https://instagram.com/pizzapasta";
-$TWITTER_URL  = "https://twitter.com/pizzapasta";
-$company_address = "Industriestraße 1176189 Karlsruhe";
+$APP_NAME = "Haveli Restaurant Karlsruhe";
+$BASE_URL = "https://havelirestaurant-ka.de/";
+$FACEBOOK_URL = "https://facebook.com/havelirestaurant";
+$INSTAGRAM_URL  = "https://instagram.com/havelirestaurant";
+$TWITTER_URL  = "https://twitter.com/havelirestaurant";
+$company_address = "Ortsstraße 21, 76228 Karlsruhe-Stupferich";
 $company_city    = "Karlsruhe";
-$company_phone   = "0721 95784694";
+$company_phone   = "072149048050";
 
 
 // PUSHER CONFIGRUATION
 $PUSHER_APP_KEY = "a1964c3ac950c1a0cdf5";
 $PUSHER_SECRET_KEY = "a711ec3a4b827eb6bcc5";
 $PUSHER_APP_ID ="1982652";
-$CHANNEL_1 = "pizzapasta_orders";
-$CHANNEL_2 = "pizzapasta_reservations";
+$CHANNEL_1 = "Havelikarlsruhe_orders";
+$CHANNEL_2 = "Havelikarlsruhe_reservations";
 
 
 // MAIL CONFIGRUATION
 $MAIL_USERNAME = "boundedsocial@gmail.com";
 $MAIL_PASSWORD = "csptxytwkopsdeht";
 // $MAIL_PASSWORD = "crzeqyvqnffeuhzw";
-$FROM_EMAIL = "support@pizzapasta-karlsruhe.de";
+$FROM_EMAIL = "support@havelirestaurant-ka.de";
 $ADMIN_EMAIL = "boundedsocial@gmail.com";
 
 
@@ -42,9 +42,9 @@ $LIEFERSOFT_COMPANY_ID = "228727d6-8910-4b85-8938-4010e7e4d4bd";
 
 // DATABASE CONFIGRUATION
 $Host = 'localhost';
-$DB_DATABASE='u772850971_pizzapasta';
-$DB_USERNAME='u772850971_pizzapasta';
-$DB_PASSWORD='k0HolIDD3?';
+$DB_DATABASE='u772850971_haveli_2';
+$DB_USERNAME='u772850971_haveli_2';
+$DB_PASSWORD='T?y2~S$bi';
 
 
 $conn = mysqli_connect($Host, $DB_USERNAME,$DB_PASSWORD,$DB_DATABASE);

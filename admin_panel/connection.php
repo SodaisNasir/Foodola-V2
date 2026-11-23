@@ -3,17 +3,17 @@
 
 // APP CONFIGRUATION
 $LANG = 'de';
-$APP_NAME = "Pizza & Pasta";
-$BASE_URL = "http://pizzapasta-karlsruhe.de/";
-$company_address = "Industriestraße 1176189 Karlsruhe";
+$APP_NAME = "Haveli Restaurant Karlsruhe";
+$BASE_URL = "https://havelirestaurant-ka.de/";
+$company_address = "Ortsstraße 21, 76228 Karlsruhe-Stupferich";
 $company_city    = "Karlsruhe";
-$company_phone   = "0721 95784694";
+$company_phone   = "072149048050";
 
 
 // MAIL CONFIGRUATION
 $MAIL_USERNAME = "boundedsocial@gmail.com";
 $MAIL_PASSWORD = "csptxytwkopsdeht";
-$FROM_EMAIL = "support@pizzapasta-karlsruhe.de";
+$FROM_EMAIL = "support@havelirestaurant-ka.de";
 
 
 
@@ -25,9 +25,9 @@ $ONE_SIGNAL_AUTH_KEY = "os_v2_app_asdjgef7prhj3hwj7l2yvlebncy6ou5dyvoejmnhkejjcq
 
 // DATABASE CONFIGRUATION
 $Host = 'localhost';
-$DB_DATABASE='u772850971_pizzapasta';
-$DB_USERNAME='u772850971_pizzapasta';
-$DB_PASSWORD='k0HolIDD3?';
+$DB_DATABASE='u772850971_haveli_2';
+$DB_USERNAME='u772850971_haveli_2';
+$DB_PASSWORD='T?y2~S$bi';
 
 $conn = mysqli_connect($Host, $DB_USERNAME,$DB_PASSWORD,$DB_DATABASE);
 
