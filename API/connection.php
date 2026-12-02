@@ -2,29 +2,29 @@
 
 // APP CONFIGRUATION
 $LANG = 'de';
-$APP_NAME = "Haveli Restaurant Karlsruhe";
-$BASE_URL = "https://havelirestaurant-ka.de/";
-$FACEBOOK_URL = "https://facebook.com/havelirestaurant";
-$INSTAGRAM_URL  = "https://instagram.com/havelirestaurant";
-$TWITTER_URL  = "https://twitter.com/havelirestaurant";
-$company_address = "Ortsstraße 21, 76228 Karlsruhe-Stupferich";
-$company_city    = "Karlsruhe";
-$company_phone   = "072149048050";
+$APP_NAME = "Indian Tadka";
+$BASE_URL = "https://indian-tadka.de/";
+$FACEBOOK_URL = "https://facebook.com/indiantadka";
+$INSTAGRAM_URL  = "https://instagram.com/indiantadka";
+$TWITTER_URL  = "https://twitter.com/indiantadka";
+$company_address = "Bahnhofstraße 5769181 Leimen";
+$company_city    = "Leimen";
+$company_phone   = "080020207702";
 
 
 // PUSHER CONFIGRUATION
 $PUSHER_APP_KEY = "a1964c3ac950c1a0cdf5";
 $PUSHER_SECRET_KEY = "a711ec3a4b827eb6bcc5";
 $PUSHER_APP_ID ="1982652";
-$CHANNEL_1 = "Havelikarlsruhe_orders";
-$CHANNEL_2 = "Havelikarlsruhe_reservations";
+$CHANNEL_1 = "indiantadka_orders";
+$CHANNEL_2 = "indiantadka_reservations";
 
 
 // MAIL CONFIGRUATION
 $MAIL_USERNAME = "boundedsocial@gmail.com";
 $MAIL_PASSWORD = "csptxytwkopsdeht";
 // $MAIL_PASSWORD = "crzeqyvqnffeuhzw";
-$FROM_EMAIL = "support@havelirestaurant-ka.de";
+$FROM_EMAIL = "support@indian-tadka.de";
 $ADMIN_EMAIL = "boundedsocial@gmail.com";
 
 
@@ -42,9 +42,9 @@ $LIEFERSOFT_COMPANY_ID = "228727d6-8910-4b85-8938-4010e7e4d4bd";
 
 // DATABASE CONFIGRUATION
 $Host = 'localhost';
-$DB_DATABASE='u772850971_haveli_2';
-$DB_USERNAME='u772850971_haveli_2';
-$DB_PASSWORD='T?y2~S$bi';
+$DB_DATABASE='u772850971_indiantadka_';
+$DB_USERNAME='u772850971_indiantadka_';
+$DB_PASSWORD='=M9B$R8>m';
 
 
 $conn = mysqli_connect($Host, $DB_USERNAME,$DB_PASSWORD,$DB_DATABASE);
